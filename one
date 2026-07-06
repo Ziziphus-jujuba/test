@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Gallery</title>
+<style>
+  :root {
+    --bg: #111214;
+    --panel: #1b1c1f;
+    --accent: #e8c07d;
+    --text: #f2f0ea;
+    --muted: #8a8b8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  body { display: flex; flex-direction: column; }
+
+  header {
+    padding: 18px 16px 10px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #2a2b2e;
+    flex-shrink: 0;
+  }
+  nav button {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 12px 0;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  nav button.active {
+    color: var(--text);
+    font-weight: 600;
+  }
+  nav button.active::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  main {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .pane {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px;
+    display: none;
+  }
+  .pane.active { display: block; }
+
+  .pane img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    background: var(--panel);
+  }
+  .pane .caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -8px 0 14px 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Gallery</h1>
+</header>
+
+<nav id="tabs">
+  <button class="active" data-tab="0">Tab One</button>
+  <button data-tab="1">Tab Two</button>
+  <button data-tab="2">Tab Three</button>
+</nav>
+
+<main>
+  <div class="pane active" data-pane="0">
+    <img src="https://picsum.photos/seed/a1/800/1000" alt="">
+    <img src="https://picsum.photos/seed/a2/800/1000" alt="">
+    <img src="https://picsum.photos/seed/a3/800/1000" alt="">
+  </div>
+  <div class="pane" data-pane="1">
+    <img src="https://picsum.photos/seed/b1/800/1000" alt="">
+    <img src="https://picsum.photos/seed/b2/800/1000" alt="">
+    <img src="https://picsum.photos/seed/b3/800/1000" alt="">
+  </div>
+  <div class="pane" data-pane="2">
+    <img src="https://picsum.photos/seed/c1/800/1000" alt="">
+    <img src="https://picsum.photos/seed/c2/800/1000" alt="">
+    <img src="https://picsum.photos/seed/c3/800/1000" alt="">
+  </div>
+</main>
+
+<script>
+  var buttons = document.querySelectorAll('#tabs button');
+  var panes = document.querySelectorAll('.pane');
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = btn.getAttribute('data-tab');
+      buttons.forEach(function(b) { b.classList.remove('active'); });
+      panes.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelector('.pane[data-pane="' + idx + '"]').classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
